@@ -1,0 +1,35 @@
+<!-- employees/templates/employees/detail.html -->
+
+{% extends "employees/base.html" %}
+
+{% block title %}{{ super() }} - {{ employee.get_full_name }}{% endblock %}
+
+{% block content %}
+    <h1>Информация о сотруднике: {{ employee.get_full_name }}</h1>
+    <p><strong>Пол:</strong> {{ employee.get_gender_display }}</p>
+    <p><strong>Описание:</strong> {{ employee.description|default:"Информация отсутствует." }}</p>
+
+    <h2>Навыки</h2>
+    <ul>
+        {% for es in employee.employeeskill_set.all %}
+            <li>{{ es.skill.name }}: {{ es.proficiency_level }}/10</li>
+        {% empty %}
+            <li>Нет навыков</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Фотографии</h2>
+    {% if employee.photos.all %}
+        <div class="row">
+            {% for photo in employee.photos.all %}
+                <div class="col-md-3 mb-3">
+                    <img src="{{ photo.photo.url }}" alt="Фото {{ employee.get_full_name }} - {{ forloop.counter }}" class="img-fluid rounded">
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Фотографии отсутствуют.</p>
+    {% endif %}
+
+    <a href="{% url 'employees:employee_list' %}" class="btn btn-secondary">Назад к списку</a>
+{% endblock %}

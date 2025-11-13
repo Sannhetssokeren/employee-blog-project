@@ -1,0 +1,19 @@
+<!-- employees/templates/employees/_employee_card.html -->
+<!-- Этот шаблон можно переиспользовать в index.html и list.html -->
+
+<div class="col-md-4 mb-4">
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title">{{ employee.get_full_name }}</h5>
+            <p class="card-text">
+                Навыки:
+                {% for es in employee.employeeskill_set.all %}
+                    {{ es.skill.name }} ({{ es.proficiency_level }}/10){% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    Нет навыков
+                {% endfor %}
+            </p>
+            <a href="{% url 'employees:employee_detail' employee.pk %}" class="btn btn-primary">Подробнее</a>
+        </div>
+    </div>
+</div>

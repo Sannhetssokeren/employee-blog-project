@@ -1,0 +1,18 @@
+<!-- employees/templates/employees/index.html -->
+
+{% extends "employees/base.html" %}
+
+{% block title %}{{ super() }} - Главная{% endblock %}
+
+{% block content %}
+    <h1>Добро пожаловать в блог сотрудников!</h1>
+    <p>Здесь вы можете ознакомиться с нашими сотрудниками.</p>
+
+    <div class="row">
+        {% for employee in employees %}
+            {% include "employees/_employee_card.html" %}
+        {% empty %}
+            <p>Пока нет сотрудников.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
